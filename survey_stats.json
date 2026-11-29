@@ -1,0 +1,450 @@
+{
+  "kpi": {
+    "total_respondents": 630,
+    "avg_age": 29.87,
+    "avg_happiness_worklife": 5.74,
+    "avg_happiness_salary": 4.27
+  },
+  "avg_salary_by_role": [
+    {
+      "role": "Data Scientist",
+      "avg_salary_usd": 94780,
+      "count": 25
+    },
+    {
+      "role": "Other (Please Specify)",
+      "avg_salary_usd": 67750,
+      "count": 2
+    },
+    {
+      "role": "Data Engineer",
+      "avg_salary_usd": 65750,
+      "count": 38
+    },
+    {
+      "role": "Data Architect",
+      "avg_salary_usd": 63666,
+      "count": 3
+    },
+    {
+      "role": "Other",
+      "avg_salary_usd": 60325,
+      "count": 86
+    },
+    {
+      "role": "Data Analyst",
+      "avg_salary_usd": 55297,
+      "count": 381
+    },
+    {
+      "role": "Database Developer",
+      "avg_salary_usd": 33200,
+      "count": 5
+    },
+    {
+      "role": "Student/Looking/None",
+      "avg_salary_usd": 26577,
+      "count": 90
+    }
+  ],
+  "avg_salary_by_gender": {
+    "Female": 55191,
+    "Male": 53564
+  },
+  "lang_by_role": {
+    "roles": [
+      "Data Analyst",
+      "Data Scientist",
+      "Data Engineer",
+      "Data Architect",
+      "Database Developer",
+      "Student/Looking/None",
+      "Other"
+    ],
+    "languages": [
+      "Python",
+      "R",
+      "C/C++",
+      "JavaScript",
+      "Java",
+      "SQL/Other",
+      "Other"
+    ],
+    "matrix": [
+      [
+        255,
+        61,
+        5,
+        0,
+        0,
+        31,
+        29
+      ],
+      [
+        20,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        29,
+        2,
+        0,
+        2,
+        0,
+        5,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        56,
+        19,
+        0,
+        2,
+        0,
+        7,
+        6
+      ],
+      [
+        54,
+        15,
+        2,
+        2,
+        0,
+        5,
+        8
+      ]
+    ]
+  },
+  "country_breakdown": [
+    {
+      "country": "United States",
+      "count": 261
+    },
+    {
+      "country": "India",
+      "count": 73
+    },
+    {
+      "country": "Canada",
+      "count": 32
+    },
+    {
+      "country": "United Kingdom",
+      "count": 40
+    },
+    {
+      "country": "Other",
+      "count": 224
+    }
+  ],
+  "education": [
+    {
+      "level": "Bachelors",
+      "count": 329
+    },
+    {
+      "level": "Masters",
+      "count": 192
+    },
+    {
+      "level": "PhD",
+      "count": 5
+    },
+    {
+      "level": "Associates",
+      "count": 16
+    },
+    {
+      "level": "High School",
+      "count": 36
+    },
+    {
+      "level": "Unknown",
+      "count": 52
+    }
+  ],
+  "happiness": {
+    "worklife": 5.74,
+    "salary": 4.27,
+    "coworkers": 5.86,
+    "management": 5.33,
+    "upward": 4.76,
+    "learning": 5.61
+  },
+  "industry": [
+    {
+      "industry": "Other",
+      "count": 200
+    },
+    {
+      "industry": "Tech",
+      "count": 150
+    },
+    {
+      "industry": "Finance",
+      "count": 97
+    },
+    {
+      "industry": "Healthcare",
+      "count": 84
+    },
+    {
+      "industry": "Education",
+      "count": 38
+    },
+    {
+      "industry": "Telecommunication",
+      "count": 22
+    },
+    {
+      "industry": "Construction",
+      "count": 14
+    },
+    {
+      "industry": "Real Estate",
+      "count": 13
+    },
+    {
+      "industry": "Agriculture",
+      "count": 7
+    },
+    {
+      "industry": "Other (Please Specify)",
+      "count": 5
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "Better Salary",
+      "count": 297
+    },
+    {
+      "priority": "Remote Work",
+      "count": 127
+    },
+    {
+      "priority": "Good Work/Life Balance",
+      "count": 117
+    },
+    {
+      "priority": "Good Culture",
+      "count": 54
+    },
+    {
+      "priority": "Other",
+      "count": 35
+    }
+  ],
+  "salary_by_role": {
+    "roles": [
+      "Data Analyst",
+      "Data Scientist",
+      "Data Engineer",
+      "Data Architect",
+      "Database Developer",
+      "Student/Looking/None",
+      "Other"
+    ],
+    "bands": [
+      "0-40k",
+      "41k-65k",
+      "66k-85k",
+      "86k-105k",
+      "106k-125k",
+      "125k-150k",
+      "150k-225k",
+      "225k+"
+    ],
+    "counts": [
+      [
+        143,
+        97,
+        74,
+        35,
+        21,
+        7,
+        4,
+        0
+      ],
+      [
+        7,
+        4,
+        0,
+        3,
+        2,
+        5,
+        3,
+        1
+      ],
+      [
+        16,
+        6,
+        4,
+        5,
+        2,
+        3,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        76,
+        10,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        28,
+        30,
+        11,
+        8,
+        2,
+        2,
+        5,
+        0
+      ]
+    ],
+    "percentages": [
+      [
+        37.5,
+        25.5,
+        19.4,
+        9.2,
+        5.5,
+        1.8,
+        1.0,
+        0.0
+      ],
+      [
+        28.0,
+        16.0,
+        0.0,
+        12.0,
+        8.0,
+        20.0,
+        12.0,
+        4.0
+      ],
+      [
+        42.1,
+        15.8,
+        10.5,
+        13.2,
+        5.3,
+        7.9,
+        2.6,
+        2.6
+      ],
+      [
+        33.3,
+        0.0,
+        33.3,
+        33.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        60.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        84.4,
+        11.1,
+        3.3,
+        0.0,
+        1.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        32.6,
+        34.9,
+        12.8,
+        9.3,
+        2.3,
+        2.3,
+        5.8,
+        0.0
+      ]
+    ]
+  },
+  "difficulty": [
+    {
+      "level": "Very Difficult",
+      "count": 44
+    },
+    {
+      "level": "Difficult",
+      "count": 156
+    },
+    {
+      "level": "Neither easy nor difficult",
+      "count": 269
+    },
+    {
+      "level": "Easy",
+      "count": 134
+    },
+    {
+      "level": "Very Easy",
+      "count": 27
+    }
+  ],
+  "switch_careers": {
+    "Yes": 372,
+    "No": 258
+  }
+}

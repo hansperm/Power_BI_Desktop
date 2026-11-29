@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Professional Survey — Power BI Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #252423;
+    --panel: #323130;
+    --panel-2: #3c3a39;
+    --text: #ffffff;
+    --text-muted: #d6d5d3;
+    --accent: #F2C811;
+    --accent-2: #118DFF;
+    --grid: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    width: 1600px;
+  }
+  @page { size: 1600px 1080px; margin: 0; }
+  .poster {
+    width: 1600px;
+    min-height: 1080px;
+    background: var(--bg);
+    padding: 24px 28px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Top header bar */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    background: linear-gradient(90deg, #1f1e1d 0%, #2a2928 100%);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    color: #252423;
+    font-weight: 700; font-size: 18px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--text);
+  }
+  .header .subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .header-right { text-align: right; font-size: 11px; color: var(--text-muted); }
+  .header-right .file-name { color: var(--accent); font-weight: 600; font-size: 13px; }
+  /* KPI cards row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 14px 18px;
+    display: flex; flex-direction: column;
+    border-top: 3px solid var(--accent);
+  }
+  .kpi-card .label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--text-muted); margin-bottom: 6px;
+  }
+  .kpi-card .value {
+    font-size: 30px; font-weight: 700; color: var(--text); line-height: 1.1;
+  }
+  .kpi-card .value .unit { font-size: 14px; font-weight: 400; color: var(--text-muted); margin-left: 4px; }
+  .kpi-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .kpi-card .delta { font-size: 12px; color: var(--accent); margin-top: 4px; font-weight: 600; }
+
+  /* Chart panel */
+  .panel {
+    background: var(--panel);
+    border-radius: 6px;
+    padding: 12px 14px 14px 14px;
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .panel-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-size: 13px; font-weight: 600; color: var(--text);
+    border-left: 3px solid var(--accent); padding-left: 8px;
+  }
+  .panel-meta { font-size: 10px; color: var(--text-muted); font-style: italic; }
+  .panel-canvas-wrap {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+  }
+  canvas { max-width: 100%; max-height: 100%; }
+
+  /* Grid layout for charts */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: 220px 220px 220px;
+    gap: 14px;
+  }
+  .g-1 { grid-column: 1 / 2; grid-row: 1 / 2; }
+  .g-2 { grid-column: 2 / 3; grid-row: 1 / 2; }
+  .g-3 { grid-column: 3 / 4; grid-row: 1 / 2; }
+  .g-4 { grid-column: 1 / 2; grid-row: 2 / 3; }
+  .g-5 { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .g-6 { grid-column: 3 / 4; grid-row: 2 / 3; }
+  .g-7 { grid-column: 1 / 2; grid-row: 3 / 4; }
+  .g-8 { grid-column: 2 / 4; grid-row: 3 / 4; }
+
+  .footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--grid);
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-mark">PBI</div>
+      <div>
+        <h1>Data Professional Survey — Breakdown</h1>
+        <div class="subtitle">Power BI Desktop dashboard · Survey of 630 data professionals across roles, countries &amp; salaries</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="file-name">Power BI - Final Project.pbix</div>
+      <div>Page 1 of 1 · Last refreshed 2022-06-23</div>
+    </div>
+  </div>
+
+  <!-- KPI cards -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="label">Count of Survey Takers</div>
+      <div class="value">630</div>
+      <div class="sub">respondents across 36 countries</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Average Age</div>
+      <div class="value">29.87<span class="unit">years</span></div>
+      <div class="sub">range 18 – 92, median ≈ 28</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Avg. Happiness — Work / Life</div>
+      <div class="value">5.74<span class="unit">/ 10</span></div>
+      <div class="delta">+1.47 vs Salary happiness</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Avg. Happiness — Salary</div>
+      <div class="value">4.27<span class="unit">/ 10</span></div>
+      <div class="sub">lowest-scoring satisfaction area</div>
+    </div>
+  </div>
+
+  <!-- Charts grid -->
+  <div class="chart-grid">
+    <div class="panel g-1">
+      <div class="panel-header">
+        <div class="panel-title">Avg. Salary by Role (USD)</div>
+        <div class="panel-meta">Bar · 630 respondents</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-salary-role"></canvas></div>
+    </div>
+    <div class="panel g-2">
+      <div class="panel-header">
+        <div class="panel-title">Favorite Programming Languages</div>
+        <div class="panel-meta">Stacked bar by role</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-lang"></canvas></div>
+    </div>
+    <div class="panel g-3">
+      <div class="panel-header">
+        <div class="panel-title">Country Distribution</div>
+        <div class="panel-meta">Donut · 5 buckets</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-country"></canvas></div>
+    </div>
+    <div class="panel g-4">
+      <div class="panel-header">
+        <div class="panel-title">Salary Bands by Role (100% stacked)</div>
+        <div class="panel-meta">8 bands · 7 roles</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-salary-band"></canvas></div>
+    </div>
+    <div class="panel g-5">
+      <div class="panel-header">
+        <div class="panel-title">Happiness by Dimension</div>
+        <div class="panel-meta">6 dimensions · /10 scale</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-happiness"></canvas></div>
+    </div>
+    <div class="panel g-6">
+      <div class="panel-header">
+        <div class="panel-title">Highest Level of Education</div>
+        <div class="panel-meta">Donut · 5 categories</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-education"></canvas></div>
+    </div>
+    <div class="panel g-7">
+      <div class="panel-header">
+        <div class="panel-title">Industry Split</div>
+        <div class="panel-meta">Horizontal bar · 9 industries</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-industry"></canvas></div>
+    </div>
+    <div class="panel g-8">
+      <div class="panel-header">
+        <div class="panel-title">Job-Search Priorities — What matters most?</div>
+        <div class="panel-meta">Bar · 5 options</div>
+      </div>
+      <div class="panel-canvas-wrap"><canvas id="chart-priorities"></canvas></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>Source: Data Professional Survey (Excel) · n = 630 · surveyed June 10 – June 26, 2022</div>
+    <div>Power BI Desktop · Built during the 2-hour "Power BI for Business Staff" workshop</div>
+  </div>
+</div>
+
+<script>
+// ---- Common chart config ----
+Chart.defaults.color = '#d6d5d3';
+Chart.defaults.font.family = 'Segoe UI, Roboto, sans-serif';
+Chart.defaults.font.size = 11;
+Chart.defaults.borderColor = 'rgba(255,255,255,0.08)';
+
+const COLORS = {
+  accent: '#F2C811',
+  blue: '#118DFF',
+  teal: '#2BB3A3',
+  orange: '#F2882F',
+  red: '#E04C2F',
+  purple: '#8B5CF6',
+  green: '#5FAD41',
+  pink: '#E14D94',
+  gray: '#8F8F8F',
+  bandColors: ['#D44A3F','#E16B45','#EE8C4A','#F2A23C','#ECC04B','#CFD346','#A4C95A','#5FAD41']
+};
+
+const tooltipOpts = {
+  backgroundColor: '#1f1e1d',
+  borderColor: '#F2C811',
+  borderWidth: 1,
+  titleColor: '#F2C811',
+  bodyColor: '#ffffff',
+  padding: 8,
+  cornerRadius: 4,
+};
+
+// ---- 1. Avg Salary by Role (bar) ----
+new Chart(document.getElementById('chart-salary-role'), {
+  type: 'bar',
+  data: {
+    labels: ['Data Scientist','Data Engineer','Data Architect','Other','Data Analyst','Database Dev.','Student'],
+    datasets: [{
+      label: 'Avg Salary (USD)',
+      data: [94780, 65750, 63666, 60325, 55297, 33200, 26577],
+      backgroundColor: ['#F2C811','#118DFF','#2BB3A3','#F2882F','#E14D94','#8B5CF6','#8F8F8F'],
+      borderRadius: 4,
+      maxBarThickness: 38
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: { legend: { display: false }, tooltip: tooltipOpts },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { callback: v => '$' + (v/1000) + 'k' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// ---- 2. Programming Languages by Role (stacked) ----
+new Chart(document.getElementById('chart-lang'), {
+  type: 'bar',
+  data: {
+    labels: ['Data Analyst','Data Scientist','Data Engineer','Data Architect','DB Dev.','Student','Other'],
+    datasets: [
+      { label: 'Python',  data: [255,20,29,3,3,56,54], backgroundColor: '#F2C811' },
+      { label: 'R',       data: [61,4,2,0,0,19,15],     backgroundColor: '#118DFF' },
+      { label: 'SQL/Other', data: [31,1,5,0,2,7,5],     backgroundColor: '#2BB3A3' },
+      { label: 'Other',   data: [29,0,0,0,0,6,8],       backgroundColor: '#F2882F' },
+      { label: 'C/C++',   data: [5,0,0,0,0,0,2],        backgroundColor: '#8B5CF6' },
+      { label: 'JavaScript', data: [0,0,2,0,0,2,2],     backgroundColor: '#E14D94' }
+    ]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } },
+      tooltip: tooltipOpts
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { stacked: true, grid: { color: 'rgba(255,255,255,0.08)' } }
+    }
+  }
+});
+
+// ---- 3. Country donut ----
+new Chart(document.getElementById('chart-country'), {
+  type: 'doughnut',
+  data: {
+    labels: ['United States','Other','India','United Kingdom','Canada'],
+    datasets: [{
+      data: [261, 224, 73, 40, 32],
+      backgroundColor: ['#F2C811','#8F8F8F','#118DFF','#2BB3A3','#E14D94'],
+      borderColor: '#323130',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 }, padding: 8 } },
+      tooltip: tooltipOpts
+    }
+  }
+});
+
+// ---- 4. Salary bands by role (100% stacked) ----
+new Chart(document.getElementById('chart-salary-band'), {
+  type: 'bar',
+  data: {
+    labels: ['Data Analyst','Data Scientist','Data Engineer','Data Architect','DB Dev.','Student','Other'],
+    datasets: [
+      { label: '0-40k',    data: [37.5,28.0,42.1,33.3,60.0,84.4,32.6], backgroundColor: '#D44A3F' },
+      { label: '41k-65k',  data: [25.5,16.0,15.8,0.0,40.0,11.1,34.9],  backgroundColor: '#E16B45' },
+      { label: '66k-85k',  data: [19.4,0.0,10.5,33.3,0.0,3.3,12.8],    backgroundColor: '#EE8C4A' },
+      { label: '86k-105k', data: [9.2,12.0,13.2,33.3,0.0,0.0,9.3],     backgroundColor: '#F2A23C' },
+      { label: '106k-125k',data: [5.5,8.0,5.3,0.0,0.0,1.1,2.3],        backgroundColor: '#ECC04B' },
+      { label: '125k-150k',data: [1.8,20.0,7.9,0.0,0.0,0.0,2.3],       backgroundColor: '#CFD346' },
+      { label: '150k-225k',data: [1.0,12.0,2.6,0.0,0.0,0.0,5.8],       backgroundColor: '#A4C95A' },
+      { label: '225k+',    data: [0.0,4.0,2.6,0.0,0.0,0.0,0.0],         backgroundColor: '#5FAD41' }
+    ]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, font: { size: 9 }, padding: 4 } },
+      tooltip: {
+        ...tooltipOpts,
+        callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' }
+      }
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { stacked: true, max: 100, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// ---- 5. Happiness by dimension ----
+new Chart(document.getElementById('chart-happiness'), {
+  type: 'bar',
+  data: {
+    labels: ['Coworkers','Work/Life','Learning','Mgmt.','Upward','Salary'],
+    datasets: [{
+      label: 'Happiness /10',
+      data: [5.86, 5.74, 5.61, 5.33, 4.76, 4.27],
+      backgroundColor: ['#2BB3A3','#F2C811','#118DFF','#8B5CF6','#E16B45','#D44A3F'],
+      borderRadius: 4,
+      maxBarThickness: 36
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: tooltipOpts },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { min: 0, max: 10, grid: { color: 'rgba(255,255,255,0.08)' } }
+    }
+  }
+});
+
+// ---- 6. Education donut ----
+new Chart(document.getElementById('chart-education'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Bachelors','Masters','High School','Associates','PhD'],
+    datasets: [{
+      data: [329, 192, 36, 16, 5],
+      backgroundColor: ['#F2C811','#118DFF','#2BB3A3','#E14D94','#8B5CF6'],
+      borderColor: '#323130',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    cutout: '58%',
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 }, padding: 8 } },
+      tooltip: tooltipOpts
+    }
+  }
+});
+
+// ---- 7. Industry horizontal bar ----
+new Chart(document.getElementById('chart-industry'), {
+  type: 'bar',
+  data: {
+    labels: ['Other','Tech','Finance','Healthcare','Education','Telecom','Construction','Real Estate','Agriculture'],
+    datasets: [{
+      label: 'Respondents',
+      data: [200, 150, 97, 84, 38, 22, 14, 13, 7],
+      backgroundColor: ['#8F8F8F','#F2C811','#118DFF','#2BB3A3','#F2882F','#8B5CF6','#E14D94','#5FAD41','#E16B45'],
+      borderRadius: 3,
+      maxBarThickness: 22
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: { legend: { display: false }, tooltip: tooltipOpts },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.08)' } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// ---- 8. Job-search priorities ----
+new Chart(document.getElementById('chart-priorities'), {
+  type: 'bar',
+  data: {
+    labels: ['Better Salary','Remote Work','Good Work/Life Balance','Good Culture','Other'],
+    datasets: [{
+      label: 'Voters',
+      data: [297, 127, 117, 54, 35],
+      backgroundColor: ['#F2C811','#118DFF','#2BB3A3','#E14D94','#8F8F8F'],
+      borderRadius: 4,
+      maxBarThickness: 50
+    }]
+  },
+  options: {
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: tooltipOpts },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.08)' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
